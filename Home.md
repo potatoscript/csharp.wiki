@@ -1,3 +1,3 @@
-- [[GridViewToExcel|1. Export GridView to Excel]]
+- [[1. Export GridView to Excel|GridViewToExcel]]
 - [[Tutorial|3. Youtube Tutorial]]
 - [[Documentation|4. Documentation]]
