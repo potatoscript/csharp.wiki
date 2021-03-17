@@ -2,8 +2,10 @@ STEP 1: Create a Button with an OnClick Event of **ExportToExcel**
 ```c#
 <asp:Button ID="MEXCEL" 
             Text="Excel" 
-            OnClick="ExportToExcel"  Width="80px" Height="50px" 
+            OnClick="ExportToExcel"   
             Style="cursor:pointer" 
+            Width="80px" 
+            Height="50px"
             BackColor="LightGreen"  
             ClientIDMode="Static" 
             runat="server"/>
