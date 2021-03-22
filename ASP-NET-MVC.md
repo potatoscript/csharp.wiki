@@ -88,6 +88,7 @@ namespace MyProject
 }
 ``` 
 * The List of Action Results:
+
 | Type | Helper Method |
 |-----|-----|
 | ViewResult | View() |
