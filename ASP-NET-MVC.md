@@ -3,7 +3,7 @@
 * [Basic](#Basic)
 * [Routes](#Routes)
 * [View Model](#View-Model)
-
+* [Razor View](#Razor-View)
 
 # Basic
 
@@ -201,5 +201,37 @@ namespace MyProject
    <h2>@Model.Project.Name </h2>
 ```
 [Home](#ASP-NET-MVC)
+
+# Razor-View
+- to display the list of task in the html with Razor view
+```cshtml
+   @model tms.ViewModels.MyProjectViewModel
+   @{
+       ViewBag.Title = "ListProject";
+       Layout = "~/Views/Shared/_Layout.cshtml";
+   }
+   <h2>@Model.Project.Name </h2>
+   @if(Model.Tasks.Count == 0)
+   {
+       <p> No Task available </p>
+   }else{
+     <ul>
+        @foreach (var task in Model.Tasks)
+　      {
+           <li>@task.Name</li>
+        }
+     </ul>　
+   }
+```
+[Home](#ASP-NET-MVC)
+
+
+
+
+
+
+
+
+
 
 
