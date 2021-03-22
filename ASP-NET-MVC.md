@@ -190,8 +190,16 @@ namespace MyProject
             return View(viewModel);
         }
 ```
-
-
-
+- Finally change the `@model tms.Models.Project` to `@model tms.ViewModels.MyProjectViewModel`
+  and `@Model.Name` to `@Model.Project.Name`
+```cshtml
+   @model tms.ViewModels.MyProjectViewModel
+   @{
+       ViewBag.Title = "ListProject";
+       Layout = "~/Views/Shared/_Layout.cshtml";
+   }
+   <h2>@Model.Project.Name </h2>
+```
+[Home](#ASP-NET-MVC)
 
 
