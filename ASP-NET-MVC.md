@@ -99,6 +99,7 @@ namespace MyProject
 | JsonResult | Json() |
 | FileResult | File() |
 | HttpNotFoundResult | HttpNotFound() |
+| EmptyResult ||
 
 
 
