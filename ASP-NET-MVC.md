@@ -1,5 +1,11 @@
 # ASP-NET-MVC
 
+* [Basic](#Basic)
+* [Routes](#Routes)
+
+
+# Basic
+
 ASP.NET MVC is a web framework based on Mode-View-Controller (MVC) architecture. Developers can build dynamic web applications using ASP.NET MVC framework that enables a clean separation of concerns, fast development, and TDD friendly.
 
 * Download and Install the following from Extensions and Updates
@@ -111,5 +117,32 @@ namespace MyProject
        // Index = actionName, Home = controller -> redirect to page HOME
     }
 ```
+[Home](#ASP-NET-MVC)
 
+# Routes
+```c#
+   public class RouteConfig
+    {
+        public static void RegisterRoutes(RouteCollection routes)
+        {
+            routes.IgnoreRoute("{resource}.axd/{*pathInfo}");
 
+            //Attribute Route  this one is recommented
+            routes.MapMvcAttributeRoutes();
+
+            //Custom Route
+            routes.MapRoute(
+               "RouteName",
+               "project/released/{year}/{month}",
+               new { controller = "Project", action = "ByReleaseDate" },
+               new { year = @"\d{4},  month = @"\d{2}"}  
+            );
+            //
+            routes.MapRoute(
+                name: "Default",
+                url: "{controller}/{action}/{id}",
+                defaults: new { controller = "Home", action = "Index", id = UrlParameter.Optional }
+            );
+        }
+    }
+```
