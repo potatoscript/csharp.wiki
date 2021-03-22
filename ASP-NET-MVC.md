@@ -89,11 +89,11 @@ namespace MyProject
 ``` 
 * The List of Action Results:
 
-| Type | Helper Method |
+| Type | Helper Method | 
 |-----|-----|
 | ViewResult | View() |
 | PartialViewResult | PartialView()  
-| ContentResult | Content() |
+| ContentResult | Content() | 
 | RedirectResult | Redirect() |
 | RedirectToRouteResult | RedirectToAction()|
 | JsonResult | Json() |
