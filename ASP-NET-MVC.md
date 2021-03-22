@@ -27,10 +27,13 @@ ASP.NET MVC is a web framework based on Mode-View-Controller (MVC) architecture.
        public class ListProjectController : Controller
        {
            // GET: ListProject
+            
            public ActionResult ListProject()
            {
                var project = new Project() { Name = "Project A" };
                return View(project);
+               // you can use return new ViewResult(); instead of return View(project);
+               // that mean you can change the ActionResult() to ViewResult()
            }
        }
    }
