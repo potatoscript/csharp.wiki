@@ -102,7 +102,7 @@ namespace MyProject
 | EmptyResult ||
 
 * Example of using RedirectToAction()
-'''c#
+```c#
     public ActionResult ListProject()
     {
         var project = new Project() { Name = "Project A" };
