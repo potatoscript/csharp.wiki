@@ -87,6 +87,17 @@ namespace MyProject
     }
 }
 ``` 
+* The List of Action Results:
+| Type | Helper Method |
+|-----|-----|
+| ViewResult | View() |
+| PartialViewResult | PartialView()  
+| ContentResult | Content() |
+| RedirectResult | Redirect() |
+| RedirectToRouteResult | RedirectToAction()|
+| JsonResult | Json() |
+| FileResult | File() |
+| HttpNotFoundResult | HttpNotFound() |
 
 
 
