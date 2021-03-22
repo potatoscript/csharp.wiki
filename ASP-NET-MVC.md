@@ -101,5 +101,15 @@ namespace MyProject
 | HttpNotFoundResult | HttpNotFound() |
 | EmptyResult ||
 
+* Example of using RedirectToAction()
+'''c#
+    public ActionResult ListProject()
+    {
+        var project = new Project() { Name = "Project A" };
+       
+        return RedirectToAction("Index","Home", new {page=1, sortBy="name"}); 
+       // Index = actionName, Home = controller -> redirect to page HOME
+    }
+```
 
 
