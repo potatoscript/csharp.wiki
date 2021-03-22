@@ -1,5 +1,7 @@
 # ASP-NET-MVC
 
+ASP.NET MVC is a web framework based on Mode-View-Controller (MVC) architecture. Developers can build dynamic web applications using ASP.NET MVC framework that enables a clean separation of concerns, fast development, and TDD friendly.
+
 * Download and Install the following from Extensions and Updates
   - Web Essentials
   - Productivity Power Tools
