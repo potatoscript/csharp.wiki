@@ -203,6 +203,7 @@ namespace MyProject
 [Home](#ASP-NET-MVC)
 
 # Razor-View
+- with the razor view you can write c# code inside the html file
 - to display the list of task in the html with Razor view
 ```cshtml
    @model tms.ViewModels.MyProjectViewModel
