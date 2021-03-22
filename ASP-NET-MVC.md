@@ -136,7 +136,7 @@ namespace MyProject
                "RouteName",
                "project/released/{year}/{month}",
                new { controller = "Project", action = "ByReleaseDate" },
-               new { year = @"\d{4},  month = @"\d{2}"}  
+               new { year = @"\d{4},  month = @"\d{2}"}
             );
             //
             routes.MapRoute(
