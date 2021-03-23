@@ -4,7 +4,7 @@
 * [Routes](#Routes)
 * [View Model](#View-Model)
 * [Razor View](#Razor-View)
-* [HTML Helpers](#HTML-Helpers)
+* [HTML Helpers Html.ActinLink](#HTML-Helpers)
 
 # Basic
 
