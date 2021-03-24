@@ -34,7 +34,7 @@
 ```c#
    this.ListView1.ColumnClick += new System.Windows.Forms.ColumnClickEventHandler(this.ListView1.ColumnClick);
 ```
--Step 3 : Creating the ListViewItemComparer Class
+- Step 3 : Creating the ListViewItemComparer Class
 ```c#
    class ListViewItemComparer : IComparer
    {
