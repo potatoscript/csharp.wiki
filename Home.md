@@ -11,6 +11,7 @@
 | [Export GridView DataSet to Excel](https://github.com/potatoscript/csharp/wiki/Export-GridView-DataSet-To-Excel)|  |
 | [Files Handling](https://github.com/potatoscript/csharp/wiki/File-Handling)|  |
 | [GridView DataSet PostgreSQL](https://github.com/potatoscript/csharp/wiki/GridView-DataSet-PostgreSQL)|  |
+| [Popup Window](https://github.com/potatoscript/csharp/wiki/Popup-Window)|   |
 | [String](https://github.com/potatoscript/csharp/wiki/String)|   |
 | [Structs](https://github.com/potatoscript/csharp/wiki/Structs)|   |
 
