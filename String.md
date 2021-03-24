@@ -1,6 +1,7 @@
 # String
 
-* [Found Text : Contains](#Contains)
+* [Found Text : Contains and Regex.IsMatch](#Contains)
+* [Split](#Split)
 * [String to Integer](#Sring-To-Integer)
 * [Thousands Separator](#Thousands-Separator)
 
@@ -23,6 +24,15 @@ string[] partNumbers= { "1298-673-4192", "A08Z-931-468A",
          Console.WriteLine("{0} {1} a valid part number.", 
                            partNumber, 
                            rgx.IsMatch(partNumber) ? "is" : "is not");
+```
+[home](#String)
+# Split:
+```c#
+   char[] separatingChars = {':'};
+   string str = "abc:123";
+   var str2 = str.Split(separatingChars, System.StringSplitOptions.RemoveEmptyEntries);
+   str2[0]; // output => abc
+   str2[1]; // output => 123 
 ```
 
 [home](#String)
