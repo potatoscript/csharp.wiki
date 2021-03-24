@@ -9,6 +9,6 @@
 | [Export GridView DataSet to Excel](https://github.com/potatoscript/csharp/wiki/Export-GridView-DataSet-To-Excel)|  |
 | [Files Handling](https://github.com/potatoscript/csharp/wiki/File-Handling)|  |
 | [GridView DataSet PostgreSQL](https://github.com/potatoscript/csharp/wiki/GridView-DataSet-PostgreSQL)|  |
-| [Structs](https://github.com/potatoscropt/csharp/wiki/Structs)|   |
+| [Structs](https://github.com/potatoscript/csharp/wiki/Structs)|   |
 
 
