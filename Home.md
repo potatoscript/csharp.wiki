@@ -1,6 +1,7 @@
 # C# Tutorial List:
 | Title    | Remark  |
 | --------------| -----|
+| [Array](https://github.com/potatoscript/csharp/wiki/Array)|  |
 | [ASP.NET MVC](https://github.com/potatoscript/csharp/wiki/ASP-NET-MVC)|  |
 | [Connect to PostgreSQL](https://github.com/potatoscript/csharp/wiki/Connect-to-PostgreSQL)|  |
 | [ASP.NET WebForm : MasterPage](https://github.com/potatoscript/csharp/wiki/MasterPage) |<a href="https://youtu.be/YA-O7DKRvUg" target="blank"><img align="center" src="https://cdn.jsdelivr.net/npm/simple-icons@3.0.1/icons/youtube.svg" alt="potatoscript" height="30" width="40" /></a> |
