@@ -1,6 +1,59 @@
 # ListView
 
-* [Sorting ListView Item](#Sorting)
+|Index|Remark|
+|---|---|
+|■ Hide ListView Column Header |Set the HeaderStyle member of the LlistView to None|
+|■ [ListViewEx](#ListViewEx)|In-place editing of ListView subitems|
+|■ [Passing Value](#Passing-Value) | Passing Value to parent's parent form|
+|■ [Sorting ListView Item](#Sorting)|Sort Ascending and Descending|
+
+[home](#ListView)
+# ListViewEx
+- Step 1: Add ListViewEx.dll to reference
+- Step 2: Add ListViewEx to toolbox
+- Step 3: Create ListViewEx and control-box and set the control-box invisible in the beginning
+- Step 4: Create SubItemClick Event Handling to show the keypad popup window
+```c#
+   private void listViewEx1_SubItemClicked(object render, ListViewEx.SubItemEventArgs e)
+   {
+      if(e.SubItem == 2 )
+      {
+         listViewEx1.startEditing(control-box, e.Item, e.SubItem);
+         Form1 frm = (Form1)this.Owner;
+         // the following is to show the keypad popup window from the keypadListView class at the control-box location
+         if(frm.chk.key.Checked==true)
+         {
+             keypadListView board = new keypadListView("control-box");
+             board.Owner = this;
+             board.StartPosition = FormStartPosition.Manual;
+             board.SetDesktopLocation(Cursor.Position.X-50, Cursor.Position.Y+15);
+             board.ShowDialog();
+         }
+      }
+   }
+```
+- Step 5: Add constructor below the InitializeComponent();
+```c#
+   listViewEx1.SubItemClicked += new ListViewEx.SubItemEventHandler(listViewEx1_SubItemClicked);
+```
+- Step 6: End the Editing on press [CLOSE] key button on the keypad
+```c#
+   private void btnCloseClick(object sender, EventArgs e)
+   {
+      this.Close();
+      // Popup1 is the parent form of the ListViewEx1
+      Popup1 frm = (Popup1)this.Owner;
+      frm.listViewEx1.EndEditing(true);
+   }
+```
+
+[home](#ListView)
+# Passing-Value
+```c#
+   Popup1 frm = (Popup1)this.Owner;
+   Form1 frm1 = (Form1)frm.Owner;
+   frm1.obj1.Text = frmObj.Text;
+```
 
 [home](#ListView)
 # Sorting
