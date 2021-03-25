@@ -2,7 +2,7 @@
 
 |||
 |---|---|
-|[Load Image](#Load-Image)||
+|■[Load Image](#Load-Image)||
 
 [home](#Image)
 # Load-Image
