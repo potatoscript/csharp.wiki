@@ -1,4 +1,4 @@
-# C# Tutorial List:
+# C# Cheat Sheets List:
 | Title    | Remark  |
 | --------------| -----|
 | [Array](https://github.com/potatoscript/csharp/wiki/Array)|  |
