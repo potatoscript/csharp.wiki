@@ -240,6 +240,9 @@ public class ProjectModel
 [Home](#ASP-NET-MVC)
 ### View
 - Select the Controller Method Name and right click to Add View
+- The `@Html.Label(model => model.FirstName` will take the name from the `Display name` as set in the Model . It is your label text
+- The `@Html.EditorFor(model => model.Password` will detect the `[DataType(DataType.Password)]` as provided in the Model as well.
+- The `@Html.ValidationMessageFor` is the `[Required(ErrorMessage = "You must have a password.")] `
 ```c#
 @model ProjectManagement.Models.ProjectModel
 
