@@ -1,12 +1,13 @@
 # ASP-NET-MVC
 
 * [Basic](#Basic)
+* [Model](#Model)
 * [Routes](#Routes)
 * [View Model](#View-Model)
 * [Razor View](#Razor-View)
 * [HTML Helpers Html.ActinLink](#HTML-Helpers)
 
-# Basic
+### Basic
 
 ASP.NET MVC is a web framework based on Mode-View-Controller (MVC) architecture. Developers can build dynamic web applications using ASP.NET MVC framework that enables a clean separation of concerns, fast development, and TDD friendly.
 
@@ -119,9 +120,50 @@ namespace MyProject
        // Index = actionName, Home = controller -> redirect to page HOME
     }
 ```
-[Home](#ASP-NET-MVC)
 
-# Routes
+[Home](#ASP-NET-MVC)
+### Model
+```c#
+public class ProjectModel
+    {
+        //type prop and tab tab
+        //represent state and behaviour of our application
+        [Display(Name = "Project ID")]
+        [Range(100000, 999999, ErrorMessage = "You need to enter a valid Project id")]
+        public int ProjectId { get; set; }
+
+        [Display(Name = "Project Name")]
+        [Required(ErrorMessage = "You need to give your Project Name")]
+        public string ProjectName { get; set; }
+
+        [Display(Name = "Person In Charge")]
+        [Required(ErrorMessage = "You need to give your Person In Charge")]
+        public string Pic { get; set; }
+
+        [Display(Name = "Password")]
+        [Required(ErrorMessage = "You must have a password.")] 
+        [DataType(DataType.Password)]
+        [StringLength(100, MinimumLength = 10, ErrorMessage = "You need to provide a long enough password." )]
+        public string Password { get; set; }
+
+        [Display(Name = "Confrim Password")]
+        [Compare("Password", ErrorMessage = "The Password and Confirm Password do not match.")]
+        public string ConfirmPassword { get; set; } 
+
+        [DataType(DataType.EmailAddress)] 
+        [Display(Name = "Email Address")]
+        [Required(ErrorMessage = "You need to give your Email address")]
+        public string EmailAddress { get; set; }
+
+        [Display(Name = "Confrim Email")]
+        [Compare("EmailAddress", ErrorMessage = "The Email and Confirm Email must match.")]
+        public string ConfirmEmail { get; set; }
+
+    }
+```
+
+[Home](#ASP-NET-MVC)
+### Routes
 ```c#
    public class RouteConfig
     {
@@ -150,7 +192,7 @@ namespace MyProject
 ```
 [Home](#ASP-NET-MVC)
 
-# View-Model
+### View-Model
 
 - Create a viewModel (Project.cs) in Models folder. We use Models folder for only domain class
 ```c#
@@ -203,7 +245,7 @@ namespace MyProject
 ```
 [Home](#ASP-NET-MVC)
 
-# Razor-View
+### Razor-View
 - with the razor view you can write c# code inside the html file
 - to display the list of task in the html with Razor view
 ```cshtml
@@ -226,7 +268,7 @@ namespace MyProject
    }
 ```
 [Home](#ASP-NET-MVC)
-# HTML-Helpers
+### HTML-Helpers
 - used to modify HTML, it is more lightweight than web form controls.
 - It is just a method that returns a string.
 - You can create your own helpers or use the built in HTML helpers
