@@ -2,11 +2,14 @@
 |||
 |---|---|
 | ■ [Basic](#Basic)||
-| ■ [Model](#Model)| Model Type and ErrorMessage and etc...|
-| ■ [Routes](#Routes)||
-| ■ [View Model](#View-Model)||
-| ■ [Razor View](#Razor-View)||
 | ■ [HTML Helpers Html.ActinLink](#HTML-Helpers)||
+| ■ [Model](#Model)| Model Type and ErrorMessage and etc...|
+| ■ [Razor View](#Razor-View)||
+| ■ [Routes](#Routes)||
+| ■ [View](#View)| @Html.EditorForModel, @Html.BeginForm...|
+| ■ [View Model](#View-Model)||
+
+
 
 ### Basic
 
@@ -121,7 +124,25 @@ namespace MyProject
        // Index = actionName, Home = controller -> redirect to page HOME
     }
 ```
+[Home](#ASP-NET-MVC)
+### HTML-Helpers
+- used to modify HTML, it is more lightweight than web form controls.
+- It is just a method that returns a string.
+- You can create your own helpers or use the built in HTML helpers
 
+|HTML Helpers | Razor Syntax | Output |
+|------|----|-------|
+|ActionLink()|@Html.ActionLink("Home Page", "Index", "HomeController")| `<a href="/Home/Index">Home Page</a>`|
+
+- The first parameters is the link text, and the second parameters is the name of the controller action.
+- You can pass value o a controller action
+```cshtml
+   @Html.ActionLink("Home page","About", new {Id=8})
+```
+- The above will give your the following output
+```cshtml
+   <a href="/Home/About/8">Home Page</a>
+```
 [Home](#ASP-NET-MVC)
 ### Model
 ```c#
@@ -164,6 +185,30 @@ public class ProjectModel
 ```
 
 [Home](#ASP-NET-MVC)
+### Razor-View
+- with the razor view you can write c# code inside the html file
+- to display the list of task in the html with Razor view
+```cshtml
+   @model tms.ViewModels.MyProjectViewModel
+   @{
+       ViewBag.Title = "ListProject";
+       Layout = "~/Views/Shared/_Layout.cshtml";
+   }
+   <h2>@Model.Project.Name </h2>
+   @if(Model.Tasks.Count == 0)
+   {
+       <p> No Task available </p>
+   }else{
+     <ul>
+        @foreach (var task in Model.Tasks)
+　      {
+           <li>@task.Name</li>
+        }
+     </ul>　
+   }
+```
+
+[Home](#ASP-NET-MVC)
 ### Routes
 ```c#
    public class RouteConfig
@@ -191,8 +236,90 @@ public class ProjectModel
         }
     }
 ```
-[Home](#ASP-NET-MVC)
 
+[Home](#ASP-NET-MVC)
+### View
+- Select the Controller Method Name and right click to Add View
+```c#
+@model ProjectManagement.Models.ProjectModel
+
+@{
+    ViewBag.Title = "New";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>New</h2>
+
+
+@using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+
+    @Html.EditorForModel() <!-- you can use EditorForModel for the quick view making -->
+
+    @*<div class="form-horizontal">
+        <h4>ProjectModel</h4>
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        <div class="form-group">
+            @Html.LabelFor(model => model.ProjectId, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.ProjectId, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.ProjectId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.ProjectName, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.ProjectName, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.ProjectName, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Pic, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Pic, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Pic, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.DueDate, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.DueDate, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.DueDate, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.ProjectDetail, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.ProjectDetail, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.ProjectDetail, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Create" class="btn btn-default" />
+            </div>
+        </div>
+    </div>*@
+}
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
+
+```
+
+[Home](#ASP-NET-MVC)
 ### View-Model
 
 - Create a viewModel (Project.cs) in Models folder. We use Models folder for only domain class
@@ -244,51 +371,8 @@ public class ProjectModel
    }
    <h2>@Model.Project.Name </h2>
 ```
+
 [Home](#ASP-NET-MVC)
-
-### Razor-View
-- with the razor view you can write c# code inside the html file
-- to display the list of task in the html with Razor view
-```cshtml
-   @model tms.ViewModels.MyProjectViewModel
-   @{
-       ViewBag.Title = "ListProject";
-       Layout = "~/Views/Shared/_Layout.cshtml";
-   }
-   <h2>@Model.Project.Name </h2>
-   @if(Model.Tasks.Count == 0)
-   {
-       <p> No Task available </p>
-   }else{
-     <ul>
-        @foreach (var task in Model.Tasks)
-　      {
-           <li>@task.Name</li>
-        }
-     </ul>　
-   }
-```
-[Home](#ASP-NET-MVC)
-### HTML-Helpers
-- used to modify HTML, it is more lightweight than web form controls.
-- It is just a method that returns a string.
-- You can create your own helpers or use the built in HTML helpers
-
-|HTML Helpers | Razor Syntax | Output |
-|------|----|-------|
-|ActionLink()|@Html.ActionLink("Home Page", "Index", "HomeController")| `<a href="/Home/Index">Home Page</a>`|
-
-- The first parameters is the link text, and the second parameters is the name of the controller action.
-- You can pass value o a controller action
-```cshtml
-   @Html.ActionLink("Home page","About", new {Id=8})
-```
-- The above will give your the following output
-```cshtml
-   <a href="/Home/About/8">Home Page</a>
-```
-[Home](#ASP-NET-MVC)
-
 
 
 
