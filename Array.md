@@ -1,9 +1,9 @@
-# Array
+### Array
 
 * [Two Dimensional Array](#Two-Dimensional-Array)
 
 [home](#Array)
-# Two-Dimensional-Array
+### Two-Dimensional-Array
 ```c#
    public List<List<string>> data { get; set;}
    data = new List<List<string>>();
