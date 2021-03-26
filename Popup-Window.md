@@ -9,13 +9,21 @@
 ### KeyBoard
 - get textbox Name on select
 ```c#
+   KeyBoard board;
    private void MyTextBox_Click(object sender, EventArg e)
    {
-      KeyBoard board = new KeyBoard(this.MyTextBox.Name);
+      // close all the board first 
+      try
+      {
+          board.Close();
+      }
+      catch(Exception){}
+
+      board = new KeyBoard(this.MyTextBox.Name);
       board.Owner = this;
       board.StartPosition = FormStartPosition.Manual;
       board.SetDesktopLocation(Cursor.Position.X-50, Cursor.Position.Y+15);
-      board.ShowDialog();
+      board.ShowDialog(); // or board.Show(); depend on situation
    }
 ```
 - KeyBoard.cs
