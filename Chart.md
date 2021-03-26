@@ -77,7 +77,7 @@
        if(result.ChartElementType == ChartElementType.DataPoint)
        {
           //// something wrong????
-          result.Series.Name = Chart1.Series[0].Points[result.PointIndex].XValues[0];
+          result.Series.Name = Chart1.Series[0].Points[result.PointIndex].AxisLabel;
        }
    }
 ```
