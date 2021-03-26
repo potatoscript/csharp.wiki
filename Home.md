@@ -3,6 +3,7 @@
 | --------------| -----|
 | [Array](https://github.com/potatoscript/csharp/wiki/Array)|  |
 | [Build Library File .DLL](https://github.com/potatoscript/csharp/wiki/Build-DLL)|  |
+| [Chart](https://github.com/potatoscript/csharp/wiki/Chart)| Create Chart Object  |
 | [Connect to PostgreSQL](https://github.com/potatoscript/csharp/wiki/Connect-to-PostgreSQL)|  |
 | [DateTimePicker](https://github.com/potatoscript/csharp/wiki/DateTimePicker)|  |
 | [Enumeration](https://github.com/potatoscript/csharp/wiki/Enumeration)|  |
