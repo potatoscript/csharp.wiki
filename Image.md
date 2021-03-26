@@ -1,11 +1,11 @@
-# Image
+### Image
 
 |||
 |---|---|
 | ■ [Load Image](#Load-Image)||
 
 [home](#Image)
-# Load-Image
+### Load-Image
 ```c#
    private void myTextChanged(object sender, EventArgs e)
    {
