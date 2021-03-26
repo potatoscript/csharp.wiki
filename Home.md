@@ -19,7 +19,7 @@
 | Passing Object | `Index _ = (Index)Application.OpenForms[parent];`|
 | [Passing Value](https://github.com/potatoscript/csharp/wiki/Passing-Value) | Passing Value to parent's parent form|
 | [Popup Window](https://github.com/potatoscript/csharp/wiki/Popup-Window)|   |
-| [User Info](https://github.com/potatoscript/csharp/wiki/User-Info)|   |
+| [User Info](https://github.com/potatoscript/csharp/wiki/User-Info)| Ip address and Machine Name of User  |
 | [String](https://github.com/potatoscript/csharp/wiki/String)|   |
 | [Structs](https://github.com/potatoscript/csharp/wiki/Structs)|   |
 
