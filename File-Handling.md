@@ -1,3 +1,54 @@
+### home
+
+|||
+|---|---|
+| ■ [Copy File](#Copy-File)||
+| ■ [List Files of Folder](#List-File)||
+| ■ [List Folder of Folder](#List-Folder)||
+| ■ [Open File](#Open-File)||
+| ■ [Read File Content](#Read-File) | Create file if not exist and Read the file content|
+
+
+
+[home](#home)
+### Copy-File
+```c#
+   System.IO.File.Copy(oldPathFile, newPathFile);
+```
+
+[home](#home)
+### List-File
+```c#
+   System.IO.DirectoryInfo dir = new System.IO.DirectoryInfo(Location);
+   foreach(System.IO.FileInfo f in dir.GetFiles("*.*"))
+   {
+      ListViewItem item = listView1.Items.Add(f.Name);
+      item.subItems.Add(Convert.ToString(f.Length));
+      item.subItems.Add(f.Extension);
+   }
+```
+
+[home](#home)
+### List-Folder
+```c#
+   TreeNode main = treeview1.Nodes.Add("Folders in: " + Location );
+   Main.Tag = "";
+   foreach(System.IO.DirectoryInfo g in dir.GetDirectories())
+   {
+      TreeNode MainNext = Main.Nodes.Add(g.FullName);
+      MainNext.Tag = (g.FullName);
+   }
+```
+
+[home](#home)
+### Open-File
+```c#
+   System.Diagnostics.Process.Start(@"c:\myFile.text");
+```
+
+
+[home](#home)
+### Read-File
 ```c#
    namespace FileHandlingArticleApp
    {
