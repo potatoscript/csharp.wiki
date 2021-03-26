@@ -5,7 +5,6 @@
 |■ Hide ListView Column Header |Set the HeaderStyle member of the LlistView to None|
 |■ [ListViewEx](#ListViewEx)|In-place editing of ListView subitems|
 |■ [ListView SubItems Style](#UseItemStyleForSubItems)||
-|■ [Passing Value](#Passing-Value) | Passing Value to parent's parent form|
 |■ [Sorting ListView Item](#Sorting)|Sort Ascending and Descending|
 
 [home](#ListView)
@@ -53,14 +52,6 @@
 ```c#
    listView1.Items[i].UseItemStyleForSubItems = false;
    listView1.Items[i].SubItemss[1].ForeColor = Color.White;
-```
-
-[home](#ListView)
-### Passing-Value
-```c#
-   Popup1 frm = (Popup1)this.Owner;
-   Form1 frm1 = (Form1)frm.Owner;
-   frm1.obj1.Text = frmObj.Text;
 ```
 
 [home](#ListView)
