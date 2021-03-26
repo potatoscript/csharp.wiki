@@ -1,4 +1,4 @@
-# ListView
+### ListView
 
 |Index|Remark|
 |---|---|
@@ -9,7 +9,7 @@
 |■ [Sorting ListView Item](#Sorting)|Sort Ascending and Descending|
 
 [home](#ListView)
-# ListViewEx
+### ListViewEx
 - Step 1: Add ListViewEx.dll to reference
 - Step 2: Add ListViewEx to toolbox
 - Step 3: Create ListViewEx and control-box and set the control-box invisible in the beginning
@@ -56,7 +56,7 @@
 ```
 
 [home](#ListView)
-# Passing-Value
+### Passing-Value
 ```c#
    Popup1 frm = (Popup1)this.Owner;
    Form1 frm1 = (Form1)frm.Owner;
@@ -64,7 +64,7 @@
 ```
 
 [home](#ListView)
-# Sorting
+### Sorting
 - Step 1: Handling the ColumnClick Event and trigger to sort descending and ascending
 ```c#
    private int sortColumn = -1;
