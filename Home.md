@@ -9,6 +9,7 @@
 | [Exception Handling](https://github.com/potatoscript/csharp/wiki/Exception-Handling)|  |
 | [Export GridView DataSet to Excel](https://github.com/potatoscript/csharp/wiki/Export-GridView-DataSet-To-Excel)|  |
 | [Files Handling](https://github.com/potatoscript/csharp/wiki/File-Handling)|  |
+| [Form](https://github.com/potatoscript/csharp/wiki/Form)|  |
 | [GridView](https://github.com/potatoscript/csharp/wiki/GridView)|  |
 | [Image](https://github.com/potatoscript/csharp/wiki/Image)|   |
 | [ListView](https://github.com/potatoscript/csharp/wiki/ListView)|   |
