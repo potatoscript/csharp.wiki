@@ -4,6 +4,7 @@
 |---|---|
 |■ Hide ListView Column Header |Set the HeaderStyle member of the LlistView to None|
 |■ [ListViewEx](#ListViewEx)|In-place editing of ListView subitems|
+|■ [ListView Data Passing](#ListView-Data-Passing)||
 |■ [ListView SubItems Style](#UseItemStyleForSubItems)||
 |■ [Sorting ListView Item](#Sorting)|Sort Ascending and Descending|
 
@@ -46,6 +47,23 @@
       frm.listViewEx1.EndEditing(true);
    }
 ```
+
+[home](#ListView)
+### ListView-Data-Passing
+```c#
+   foreach(object item in frm2.listView1.Items)
+   {
+      listViewfrm1.Items.Add( 
+          new ListViewItem( 
+              new string[] {
+                   frm2.listView1.Items[i].SubItems[0].Text,
+                   frm2.listView1.Items[i].SubItems[1].Text,
+                   frm2.listView1.Items[i].SubItems[2].Text 
+      });     
+   }
+```
+
+
 [home](#ListView)
 ### UseItemStyleForSubItems
 - To change the style of the listView item you have to set the default UseItemStyleForSubItems to `false`
