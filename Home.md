@@ -13,6 +13,7 @@
 | [Image](https://github.com/potatoscript/csharp/wiki/Image)|   |
 | [ListView](https://github.com/potatoscript/csharp/wiki/ListView)|   |
 | [Loading Form](https://github.com/potatoscript/csharp/wiki/Loading-Form)|   |
+| [Number](https://github.com/potatoscript/csharp/wiki/Number)|   |
 | [Passing Value](https://github.com/potatoscript/csharp/wiki/Passing-Value) | Passing Value to parent's parent form|
 | [Popup Window](https://github.com/potatoscript/csharp/wiki/Popup-Window)|   |
 | [String](https://github.com/potatoscript/csharp/wiki/String)|   |
