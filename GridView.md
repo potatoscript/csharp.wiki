@@ -2,7 +2,7 @@
 
 |||
 |---|---|
-|■ [Connect with PostgreSQL](#Connect-PostgreSQL)||
+|■ [Connect with PostgreSQL](#Connect-PostgreSQL)|Get data from PostgreSQL and display on GridView1|
 |■ [DataSet](#DataSet)|Get data to display on DataGridView|
 
 
