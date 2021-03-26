@@ -4,6 +4,7 @@
 |---|---|
 |■ Hide ListView Column Header |Set the HeaderStyle member of the LlistView to None|
 |■ [ListViewEx](#ListViewEx)|In-place editing of ListView subitems|
+|■ [ListView Cell's Height](#ListView-Cell-Height)|Use SmallImageList to set the height|
 |■ [ListView Data Passing](#ListView-Data-Passing)||
 |■ [ListView SubItems Style](#UseItemStyleForSubItems)||
 |■ [Sorting ListView Item](#Sorting)|Sort Ascending and Descending|
@@ -47,6 +48,14 @@
       frm.listViewEx1.EndEditing(true);
    }
 ```
+
+[home](#ListView)
+### ListView-Cell-Height
+- add imageList
+- add image member tto the imageList
+-refer the imageList to the smallImageList
+
+
 
 [home](#ListView)
 ### ListView-Data-Passing
