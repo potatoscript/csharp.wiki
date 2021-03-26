@@ -1,11 +1,11 @@
-# String
+### String
 
 * [Found Text : Contains and Regex.IsMatch](#Contains)
 * [Split](#Split)
-* [String to Integer](#Sring-To-Integer)
+* [String to Integer](#String-To-Integer)
 * [Thousands Separator](#Thousands-Separator)
 
-# Contains
+### Contains
 - Found Existing Char
 ```c#
    var str = "abc-123-afjwonwo";
@@ -26,7 +26,7 @@ string[] partNumbers= { "1298-673-4192", "A08Z-931-468A",
                            rgx.IsMatch(partNumber) ? "is" : "is not");
 ```
 [home](#String)
-# Split:
+### Split:
 ```c#
    char[] separatingChars = {':'};
    string str = "abc:123";
@@ -36,13 +36,13 @@ string[] partNumbers= { "1298-673-4192", "A08Z-931-468A",
 ```
 
 [home](#String)
-# String-To-Integer:
+### String-To-Integer:
 ```c#
    Int32.Parse("myString");
 ```
 
 [home](#String)
-# Thousands-Separator
+### Thousands-Separator
 ```c#
    String.Format("{0:n0}", "2000"); // output => 2,000
 ```
