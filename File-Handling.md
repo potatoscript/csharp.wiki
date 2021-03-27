@@ -7,6 +7,7 @@
 | ■ [List Folder of Folder](#List-Folder)||
 | ■ [Open File](#Open-File)||
 | ■ [Read File Content](#Read-File) | Create file if not exist and Read the file content|
+| ■ [Read XML file](#Read-XML-File)||
 | ■ [Running .Bat file](#Run-Batch-File)||
 
 
@@ -82,6 +83,39 @@
       }   
    }
 ```
+
+[home](#home)
+### Read-XML-File
+- create myFile.xml
+```xml
+<?xml version = "1.0" ?>
+<data>
+   <myObj> ABC </myObj>
+   <machine>
+      <name value="xxx">yyy</name>
+   </machine>
+</data>
+```
+- Load xml file
+```c#
+   XmlDocument xDoc = new XmlDocument();
+   xDoc.Load("c:\\myFolder\\myFile.xml");
+   myObj.box.SelectedIndex = myObj.box.FindString( xDoc.SelectSingleNode("data/myObj").nnerText);
+```
+- Read XML Node Attribute
+```c#
+   foreach(XmlNode node in xDoc.SelectNodes("data/machine/name"))
+   {
+       foreach(XmlAttribute attribute in node.Attributes)
+       {
+          var x = new cComboBox();
+          x.Text = node.InnerText;
+          x.Value = attribute.Value;
+          myCombox.Items.Add(x);
+       }
+   }
+```
+
 
 [home](#home)
 ### Run-Batch-File
