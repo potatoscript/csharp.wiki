@@ -7,6 +7,7 @@
 |■ [ListViewEx](#ListViewEx)|In-place editing of ListView subitems|
 |■ [ListView Cell's Height](#ListView-Cell-Height)|Use SmallImageList to set the height|
 |■ [ListView Data Passing](#ListView-Data-Passing)||
+|■ [ListView Image File list](#ListView-Image-File)||
 |■ [ListView Multipe Select](#ListView-Multiple-Select)||
 |■ [ListView SubItems Style](#UseItemStyleForSubItems)||
 |■ [Sorting ListView Item](#Sorting)|Sort Ascending and Descending|
@@ -98,6 +99,51 @@
                    frm2.listView1.Items[i].SubItems[1].Text,
                    frm2.listView1.Items[i].SubItems[2].Text 
       });     
+   }
+```
+
+[home](home)
+### ListView-Image-File
+```c#
+   private void ListView1.MouseMove(object sender, MouseEventArgs e)
+   {
+      try
+      {
+         ListViewItem itemindex = new ListViewItem();
+         itemindex = ListView1.GetItemAt(e.X, e.Y);
+         ListViewItem item = ListView1.Items[0];
+         try
+         {
+             item = ListView1.Items[itemindex.Index];
+         }
+         catch(Exception)
+         { 
+             item = ListView1.Items[0];
+         }
+         var dir = host.dir + @"c:\Images\";
+         try
+         {
+            char[] sc = {'-'};
+            var img = item.SubItems[1].Text.Split(sc, System.StringSplitOptionsRemoveEmptyEntries);
+            Bitmap bitmap = (Bitmap)Image.FromFile(dir+img[0]+"-"+img[1].substring(0,1)+".jpg",true);
+            
+            vTooltip t =  new vTooltip();
+            t.itemimage.Image = bitmap;
+            t.Text = item.SubItems[1].Text.Trim();
+            t.itemcode.Text = item.SubItems[1].Text.Trim();
+            t.StartPosition = FormStartPosition.Manual;
+            t.SetDesktopLocation(Cursor.Postion.X-300, Cursor.Position.Y-100);
+            t.Show();
+         }
+         catch(Exception)
+         {
+            t.Hide();
+         }
+      }
+      catch(Exception)
+     { 
+        t.Hide();
+     }
    }
 ```
 
