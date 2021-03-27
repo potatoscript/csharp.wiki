@@ -5,6 +5,7 @@
 | ■ [Basic](#Basic)||
 | ■ [Get Series Name on mouse move](#Series-Name)||
 | ■ [Get Y-Axis Value](#Y-Axis-Value)||
+| ■ [Reset AxisX ScaleView Position](#AxisX-ScaleView-Position)||
 
 [home](#home)
 ### Basic
@@ -95,6 +96,22 @@
        }
    }
 ```
+
+[home](#home)
+### AxisX-ScaleView-Position
+```c#
+   c.chartarea.AxisX.ScaleView.Zoom(0,db.data[0].Count);
+   if(db.data[0].Count > 20)
+   {
+      c.chartarea.AxisX.ScaleView.Zoom(0,20);
+   }
+   c.chartarea.AxisX.ScaleView.Position = c.chartarea.AxisX.Minimum;
+```
+
+
+
+
+
 
 
 
