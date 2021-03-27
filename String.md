@@ -1,9 +1,11 @@
-### String
-
-* [Found Text : Contains and Regex.IsMatch](#Contains)
-* [Split](#Split)
-* [String to Integer](#String-To-Integer)
-* [Thousands Separator](#Thousands-Separator)
+### home
+|||
+|---|---|
+| ■ [Found Text : Contains and Regex.IsMatch](#Contains)||
+| ■ [Split](#Split)||
+| ■ [String to Integer](#String-To-Integer)||
+| ■ [Thousands Separator](#Thousands-Separator)||
+| ■ [Upper Case](#UpperCase)|Text to upper Case use CharacterCasing|
 
 ### Contains
 - Found Existing Char
@@ -25,7 +27,7 @@ string[] partNumbers= { "1298-673-4192", "A08Z-931-468A",
                            partNumber, 
                            rgx.IsMatch(partNumber) ? "is" : "is not");
 ```
-[home](#String)
+[home](#home)
 ### Split:
 ```c#
    char[] separatingChars = {':'};
@@ -35,14 +37,26 @@ string[] partNumbers= { "1298-673-4192", "A08Z-931-468A",
    str2[1]; // output => 123 
 ```
 
-[home](#String)
+[home](#home)
 ### String-To-Integer:
 ```c#
    Int32.Parse("myString");
 ```
 
-[home](#String)
+[home](#home)
 ### Thousands-Separator
 ```c#
    String.Format("{0:n0}", "2000"); // output => 2,000
 ```
+
+[home](#home)
+### UpperCase
+```c#
+   myTextBox.CharacterCasing = CharacterCasing.Upper;
+```
+
+
+
+
+
+
