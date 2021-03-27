@@ -5,6 +5,7 @@
 | [Build Library File .DLL](https://github.com/potatoscript/csharp/wiki/Build-DLL)|  |
 | [Chart](https://github.com/potatoscript/csharp/wiki/Chart)| Create Chart Object  |
 | [Close Other Application](https://github.com/potatoscript/csharp/wiki/Close-Application)|   |
+| [ComboBox](https://github.com/potatoscript/csharp/wiki/ComboBox)|   |
 | [Connect to PostgreSQL](https://github.com/potatoscript/csharp/wiki/Connect-to-PostgreSQL)|  |
 | [Date](https://github.com/potatoscript/csharp/wiki/Date)|  |
 | [Enumeration](https://github.com/potatoscript/csharp/wiki/Enumeration)|  |
