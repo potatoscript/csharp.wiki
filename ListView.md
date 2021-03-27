@@ -1,15 +1,43 @@
-### ListView
+### home
 
 |Index|Remark|
 |---|---|
 |■ Hide ListView Column Header |Set the HeaderStyle member of the LlistView to None|
+|■ [ListView Items Add with Array](#ListView-Array-Data)||
 |■ [ListViewEx](#ListViewEx)|In-place editing of ListView subitems|
 |■ [ListView Cell's Height](#ListView-Cell-Height)|Use SmallImageList to set the height|
 |■ [ListView Data Passing](#ListView-Data-Passing)||
 |■ [ListView SubItems Style](#UseItemStyleForSubItems)||
 |■ [Sorting ListView Item](#Sorting)|Sort Ascending and Descending|
 
-[home](#ListView)
+[home](#home)
+### ListView-Array-Data
+```c#
+   Index.listView1.Items.Clear();
+   var sql = "SELECT "+Index.fiels+" FROM TABLE";
+   var = 0;
+   foreach(char c in Index.fields)
+   {
+      if(c==',') n++;
+   }
+   var pims = new Get(Pims.database(), "myDatabase", sql);
+   if(pims.data.HasRows)
+   {
+      while(pims.data.Read())
+      {
+         string[] s = new string[n+1];
+         for(var i=0; i<=n; i++)
+         {
+            s[i] = pims.data[i].ToString();
+         }
+         Index.listView1.Items.Add(new ListViewItem(s));
+      }
+   }
+   pims.connection.Close();
+```
+
+
+[home](#home)
 ### ListViewEx
 - Step 1: Add ListViewEx.dll to reference
 - Step 2: Add ListViewEx to toolbox
@@ -49,7 +77,7 @@
    }
 ```
 
-[home](#ListView)
+[home](#home)
 ### ListView-Cell-Height
 - add imageList
 - add image member tto the imageList
@@ -57,7 +85,7 @@
 
 
 
-[home](#ListView)
+[home](#home)
 ### ListView-Data-Passing
 ```c#
    foreach(object item in frm2.listView1.Items)
@@ -73,7 +101,7 @@
 ```
 
 
-[home](#ListView)
+[home](#home)
 ### UseItemStyleForSubItems
 - To change the style of the listView item you have to set the default UseItemStyleForSubItems to `false`
 ```c#
@@ -81,7 +109,7 @@
    listView1.Items[i].SubItemss[1].ForeColor = Color.White;
 ```
 
-[home](#ListView)
+[home](#home)
 ### Sorting
 - Step 1: Handling the ColumnClick Event and trigger to sort descending and ascending
 ```c#
