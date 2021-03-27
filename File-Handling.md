@@ -7,7 +7,7 @@
 | ■ [List Folder of Folder](#List-Folder)||
 | ■ [Open File](#Open-File)||
 | ■ [Read File Content](#Read-File) | Create file if not exist and Read the file content|
-
+| ■ [Running .Bat file](#Run-Batch-File)||
 
 
 [home](#home)
@@ -82,6 +82,24 @@
       }   
    }
 ```
+
+[home](#home)
+### Run-Batch-File
+```c#
+   Process proc = null;
+   string batDir = string.Format(@"c:\myfolder\");
+   proc = new Process();
+   proc.StartInfo.WorkingDirectory = batDir;
+   proc.StartInfo.FileName = "restore.bat";
+   proc.StartInfo.CreateNoWindow = false;
+   proc.Start();
+   proc.WaitForExit();
+```
+
+
+
+
+
 
 
 
