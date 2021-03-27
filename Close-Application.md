@@ -1,5 +1,5 @@
 ```c#
-   System.Diagnostics.Process[] procs = null
+   System.Diagnostics.Process[] procs = null;
    try
    {
       procs = Process.GetProcessesByName("xampp-control");
