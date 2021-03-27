@@ -7,6 +7,7 @@
 |■ [ListViewEx](#ListViewEx)|In-place editing of ListView subitems|
 |■ [ListView Cell's Height](#ListView-Cell-Height)|Use SmallImageList to set the height|
 |■ [ListView Data Passing](#ListView-Data-Passing)||
+|■ [ListView Multipe Select](#ListView-Multiple-Select)||
 |■ [ListView SubItems Style](#UseItemStyleForSubItems)||
 |■ [Sorting ListView Item](#Sorting)|Sort Ascending and Descending|
 
@@ -99,6 +100,44 @@
       });     
    }
 ```
+
+[home](#home)
+### ListView-Multiple-Select
+```c#
+   private void listView1_SubItemClick(object sender, SubItemEventArgs e)
+   {
+      var indices = listView1.SelectedIndices[0];
+      listViewItem item = listView1.Items[indices];
+      Index frm = (Index) this.Owner;
+      if(e.SubItem==0)
+      {
+         char[] sc = {'★'};
+         if(listView1.Items[item.Index].SubItems[1].Text.Contains("★") == false)
+         {
+            var s = listView1.Items[item.Index].SubItem[1].Text.Split(sc,System.StringSplitOptions.RemoveEmptyEntries); 
+            listView1.Items[item.Index].SubItems[1].Text = "★"+s[1].ToString();
+            listView_select_item.Items.Add(
+                new ListViewItem(new string[] {
+                     item.SubItems[0].Text.Trim(),
+                     item.SubItems[1].Text
+            }));
+         }
+         else
+         {
+             for(int i =listView_select_item.Items.Count-1; i>=0;i--)
+             {
+                if(listView_select_item.Items[i].SubItems[0].Text == listView1.Items[item.Index].SubItems[0].Text)
+                {
+                    listView_select_item.Items[i].Remove();
+                }
+             }
+             var s = listView1.Items[item.Index].SubItem[1].Text.Split(sc,System.StringSplitOptions.RemoveEmptyEntries);
+             listView1.Items[item.Index].SubItems[1].Text = s[0].ToString();
+         }
+      }
+   }
+```
+
 
 
 [home](#home)
