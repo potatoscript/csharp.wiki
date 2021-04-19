@@ -4,6 +4,7 @@
 | ■ [Found Text : Contains and Regex.IsMatch](#Contains)||
 | ■ [Split](#Split)||
 | ■ [String to Integer](#String-To-Integer)||
+| ■ [Substring](#Substring)||
 | ■ [Thousands Separator](#Thousands-Separator)||
 | ■ [Upper Case](#UpperCase)|Text to upper Case use CharacterCasing|
 
@@ -41,6 +42,15 @@ string[] partNumbers= { "1298-673-4192", "A08Z-931-468A",
 ### String-To-Integer:
 ```c#
    Int32.Parse("myString");
+```
+
+[home](#home)
+### Substring:
+```c#
+   var t="13:12";
+   t.Substring(3) // -> 12
+   int index = t.IndexOf(":")+1;
+   var s = t.Substring(index);
 ```
 
 [home](#home)
