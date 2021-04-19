@@ -2,6 +2,7 @@
 | Title    | Remark  |
 | --------------| -----|
 | [Array](https://github.com/potatoscript/csharp/wiki/Array)|  |
+| Break line|`\n`,`\r`  |
 | [Build Library File .DLL](https://github.com/potatoscript/csharp/wiki/Build-DLL)|  |
 | [Chart](https://github.com/potatoscript/csharp/wiki/Chart)| Create Chart Object  |
 | [Close Other Application](https://github.com/potatoscript/csharp/wiki/Close-Application)|   |
