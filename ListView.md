@@ -7,6 +7,7 @@
 |■ [ListViewEx](#ListViewEx)|In-place editing of ListView subitems|
 |■ [ListView Cell's Height](#ListView-Cell-Height)|Use SmallImageList to set the height|
 |■ [ListView Data Passing](#ListView-Data-Passing)||
+|■ [FindItemWidthText](#FindItemWIdthText)||
 |■ [ListView Image File list](#ListView-Image-File)||
 |■ [ListView Multipe Select](#ListView-Multiple-Select)||
 |■ [ListView SubItems Style](#UseItemStyleForSubItems)||
@@ -102,7 +103,14 @@
    }
 ```
 
-[home](home)
+[home](#home)
+### FindItemWIdthText
+```c#
+var item = listView.process.FindItemWithText(value);
+if(item != null) item.Selected = true;
+```
+
+[home](#home)
 ### ListView-Image-File
 ```c#
    private void ListView1.MouseMove(object sender, MouseEventArgs e)
