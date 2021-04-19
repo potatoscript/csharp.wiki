@@ -1,3 +1,8 @@
+### Change TextBox Location
+```c#
+textBox1.Location = new Point(15,20);
+```
+
 ### RichTextBoxExtensions:
 ```c#
 public static class RichTextBoxExtensions
