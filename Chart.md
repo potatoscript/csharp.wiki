@@ -3,6 +3,7 @@
 |||
 |---|---|
 | ■ [Basic](#Basic)||
+| ■ Balloon Tooltip|`tooltip.IsBalloon = true;`|
 | ■ [Get Series Name on mouse move](#Series-Name)||
 | ■ [Get Y-Axis Value](#Y-Axis-Value)||
 | ■ [Reset AxisX ScaleView Position](#AxisX-ScaleView-Position)||
