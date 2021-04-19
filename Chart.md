@@ -6,6 +6,7 @@
 | ■ [Get Series Name on mouse move](#Series-Name)||
 | ■ [Get Y-Axis Value](#Y-Axis-Value)||
 | ■ [Reset AxisX ScaleView Position](#AxisX-ScaleView-Position)||
+| ■ [Show x and y coordinate on chart](#Show-xy-coordinate)||
 
 [home](#home)
 ### Basic
@@ -107,6 +108,53 @@
    }
    c.chartarea.AxisX.ScaleView.Position = c.chartarea.AxisX.Minimum;
 ```
+
+[home](#home)
+### Show-xy-coordinate
+```c#
+ToolTip tooltip = new ToolTip();
+Point? prevPosition = null;
+private void chart1.MouseMove(object sender, mouseEventArgs e)
+{
+   var pos = e.Location;
+   if(prevPosition.HasValue && pos == prevPosition.value)
+   {
+      return;
+   }
+   tooltip.RemoveAll();
+   prevPosition = pos;
+   var results = chart1.HitTest(pos.X, pos.Y, false, chartElementType.PlottingArea);
+   foreach(var result in resuls)
+   {
+      if(result.ChartElementType==ChartElementType.PlotingArea)
+      {
+         var xVal = result.ChartArea.AxisX.PixelPositionToValue(pos.X);
+         var yVal = result.ChartArea.AxisY.PixelPositionToValue(pos.Y);
+         tooltip.Show("X = "+xVal+", Y = "+yVal, this.chart1, pos.X, pos.Y-15);
+      }
+   }
+}
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
