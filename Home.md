@@ -29,6 +29,17 @@
 | [TabPage](https://github.com/potatoscript/csharp/wiki/TabPage)|   |
 | [TextBox](https://github.com/potatoscript/csharp/wiki/TextBox)|   |
 
+### Restarting Application:
+```c#
+ProcessStartInfo Info = new ProcessStartInfo();
+Info.Arguments = "/C ping 10.57.10.210 -n 2 && \"" + Application.ExecutablePath + "\"";
+InfoWindowStyle = ProcessWindowStyle.Hidden;
+Info.CreateNoWindow = true;
+Info.FileName = "pims.exe";
+Process.Start(Info);
+Application.Exit();
+```
+
 
 
 
