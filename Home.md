@@ -25,6 +25,7 @@
 | [User Info](https://github.com/potatoscript/csharp/wiki/User-Info)| Ip address and Machine Name of User  |
 | [String](https://github.com/potatoscript/csharp/wiki/String)|   |
 | [Structs](https://github.com/potatoscript/csharp/wiki/Structs)|   |
+| [TextBox](https://github.com/potatoscript/csharp/wiki/TextBox)|   |
 
 
 
