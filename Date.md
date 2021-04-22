@@ -3,8 +3,10 @@
 |---|---|
 | ■ [Day of Week](#DayOfWeek)||
 | ■ [DateTime.DayOfWeek for specific culture](#DateCulture)||
+| ■ [Difference between two dates](#DifferenceBetweenTwoDates)||
 | ■ [First and Last Day of Month](#FirstLastDayOfMonth)||
 | ■ [Get Date](#GetDate)||
+
 
 [home](#home)
 ### DayOfWeek
@@ -28,6 +30,17 @@ char[] sp = {'-'};
 var thedate = db.data[0][1].Split(sp,StringSplitOptions.RemoveEmptyEntries);
 DateTime dateValue = new DateTime(int.Parse(thedate[0]), int.Parse(thedate[1]), int.Parse(thedate[2]) );
 var day = culture.DateTimeFormat.GetDayName(dateValue.DayOfWeek);
+```
+
+[home](#home)
+### DifferenceBetweenTwoDates
+- Assuming StartDate and EndDate are of type DateTime:
+```c#
+(EndDate - StartDate).TotalDays
+```
+or
+```c#
+(EndDate - StartDate).Days
 ```
 
 [home](#home)
