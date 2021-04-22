@@ -2,6 +2,8 @@
 |||
 |---|---|
 | ■ [Day of Week](#DayOfWeek)||
+| ■ [DateTime.DayOfWeek for specific culture](#DateCulture)||
+| ■ [First and Last Day of Month](#FirstLastDayOfMonth)||
 | ■ [Get Date](#GetDate)||
 
 [home](#home)
@@ -17,6 +19,25 @@
       // code block
    }
 ```
+
+[home](#home)
+### DateCulture
+```c#
+var culture = new System.Globalization.CultureInfo("ja");
+char[] sp = {'-'};
+var thedate = db.data[0][1].Split(sp,StringSplitOptions.RemoveEmptyEntries);
+DateTime dateValue = new DateTime(int.Parse(thedate[0]), int.Parse(thedate[1]), int.Parse(thedate[2]) );
+var day = culture.DateTimeFormat.GetDayName(dateValue.DayOfWeek);
+```
+
+[home](#home)
+### FirstLastDayOfMonth
+```c#
+DateTime date = DateTime.Now;
+var FirstDay = new DateTime(date.Year, date.Month,1);
+var LastDay = FirstDay.AddMonths(1).AddDays(-1);
+```
+
 
 [home](#home)
 ### GetDate
