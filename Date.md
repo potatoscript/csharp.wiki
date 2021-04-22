@@ -42,6 +42,25 @@ or
 ```c#
 (EndDate - StartDate).Days
 ```
+- Convert String to DateTime
+```c#
+CultureInfo culture = new CultureInfo("ja");
+            var nday = 0;
+            
+            try
+            {
+                
+                
+                char[] sp = { '-' };
+                var sdate = StartDate.Split(sp, StringSplitOptions.RemoveEmptyEntries);
+                var edate = EndDate.Split(sp, StringSplitOptions.RemoveEmptyEntries);
+
+                DateTime startdate = Convert.ToDateTime(sdate[2]+"/"+sdate[1]+"/"+sdate[0]+" 12:10:15 PM", culture);
+                DateTime enddate = Convert.ToDateTime(edate[2] + "/" + edate[1] + "/" + edate[0] + " 12:10:15 PM", culture);
+                nday = (enddate - startdate).Days;
+            }
+            catch(Exception e) { }
+```
 
 [home](#home)
 ### FirstLastDayOfMonth
