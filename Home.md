@@ -24,7 +24,7 @@
 | [Passing Value](https://github.com/potatoscript/csharp/wiki/Passing-Value) | Passing Value to parent's parent form|
 | [Popup Window](https://github.com/potatoscript/csharp/wiki/Popup-Window)|   |
 | [User Info](https://github.com/potatoscript/csharp/wiki/User-Info)| Ip address and Machine Name of User  |
-| [Send Email](https://github.com/potatoscript/csharp/wiki/Send-Email)|   |
+| [Send Email](https://github.com/potatoscript/csharp/wiki/Send-Email)|`MailMessage mail = new MailMessage();`   |
 | [String](https://github.com/potatoscript/csharp/wiki/String)|   |
 | [Structs](https://github.com/potatoscript/csharp/wiki/Structs)|   |
 | [TabPage](https://github.com/potatoscript/csharp/wiki/TabPage)|   |
