@@ -22,6 +22,7 @@ SmtpServer.Send(mail);
 ```
 - An "SMTP" port refers to the specific part of the Internet address that's used to transfer email.
 - The web and HTTP use port number 80. For email and SMTP, that port number is depended as below:
+
 |Port Number|Description|WHen to Use it|
 |---|---|---|
 |25|Standard SMTP port|Often blocked by ISPs and cloud providers.|
