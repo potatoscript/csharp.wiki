@@ -2,10 +2,11 @@
 | Title    | Remark  |
 | --------------| -----|
 | [Array](https://github.com/potatoscript/csharp/wiki/Array)|  |
-| Break line|`\n`,`\r`  |
+| Break line|`\n`,`\r`,`Environment.NewLine`  |
 | [Build Library File .DLL](https://github.com/potatoscript/csharp/wiki/Build-DLL)|  |
 | [Chart](https://github.com/potatoscript/csharp/wiki/Chart)| Create Chart Object  |
 | [Close Other Application](https://github.com/potatoscript/csharp/wiki/Close-Application)|   |
+| [Color](https://github.com/potatoscript/csharp/wiki/Color)|  |
 | [ComboBox](https://github.com/potatoscript/csharp/wiki/ComboBox)|   |
 | [Connect to PostgreSQL](https://github.com/potatoscript/csharp/wiki/Connect-to-PostgreSQL)|  |
 | [Date](https://github.com/potatoscript/csharp/wiki/Date)|  |
