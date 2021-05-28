@@ -11,6 +11,7 @@
 | [Date](https://github.com/potatoscript/csharp/wiki/Date)|  |
 | [Enumeration](https://github.com/potatoscript/csharp/wiki/Enumeration)|  |
 | [Exception Handling](https://github.com/potatoscript/csharp/wiki/Exception-Handling)|  |
+| [Export to Excel with closedXML](https://github.com/potatoscript/csharp/wiki/Export-To-Excel-closedXML)|  |
 | [Export GridView DataSet to Excel](https://github.com/potatoscript/csharp/wiki/Export-GridView-DataSet-To-Excel)|  |
 | [Files Handling](https://github.com/potatoscript/csharp/wiki/File-Handling)|  |
 | [Form](https://github.com/potatoscript/csharp/wiki/Form)|  |
