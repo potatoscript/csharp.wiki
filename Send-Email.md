@@ -30,7 +30,9 @@ SmtpServer.Send(mail);
 |587|Modern port for secure SMTP|The best choice for SparkPost and modern apps|
 |2525|Alternative, non-standard SMTP port|An alternative in case when standard ports are not available|
 
-
-
+## Note
+Set `SmtpServer.EnableSsl = false;` 
+//set to false to prevent the SmtpException: Server does not support secure connections
+// that mean no need Credentials anymore
 
 
