@@ -31,8 +31,8 @@ SmtpServer.Send(mail);
 |2525|Alternative, non-standard SMTP port|An alternative in case when standard ports are not available|
 
 ## Note
-Set `SmtpServer.EnableSsl = false;` 
-//set to false to prevent the SmtpException: Server does not support secure connections
+Set `SmtpServer.EnableSsl = false;`<br> 
+//set to false to prevent the SmtpException: Server does not support secure connections<br>
 // that mean no need Credentials anymore
 
 
