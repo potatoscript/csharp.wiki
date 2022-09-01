@@ -1,6 +1,12 @@
 ### Array
 
 * [Two Dimensional Array](#Two-Dimensional-Array)
+* Convert comma separated string to int[] array
+```c#
+  string s = "1,4,5,6,7";
+  int[] nums = Array.ConvertAll(s.Split(','), int.Parse);
+  int[] nums = s.Split(',').Selected(int.Parse).ToArray();
+```
 
 [home](#Array)
 ### Two-Dimensional-Array
