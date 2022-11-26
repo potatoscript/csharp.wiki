@@ -43,6 +43,17 @@ Process.Start(Info);
 Application.Exit();
 ```
 
+### [Unable to locate the .NET SDK: The Reasons](https://hamidmosalla.com/2021/03/13/unable-to-locate-the-net-sdk-the-reasons/):
+- Dotnet CLI is Not on Your Path (System’s Environment Variable)
+![image](https://user-images.githubusercontent.com/55839355/204079944-e8bcb2e5-5b35-4a95-a0e3-9c18b47e776d.png)
+
+We see here that x64 version of the dotnet is above the x86 version of it. <br>
+That means the x64 version is going to be selected to run my commands. <br>
+So now if I only install the x86 version of the sdks, <br>
+I’m going to have a problem. Because the x64 version of dotnet is unable to use the x86 sdks. <br>
+What I need to do is to either install the x64 version of the sdk <br> 
+or move the x86 version above x64 version so it can be selected first.
+
 
 
 
