@@ -3,7 +3,8 @@
 * [C# Basic](#basic)
 * [C# Framework](#framework_tutorial_list)
 * [C# Projects](#project_list)
-* [C# Packages](#packages)
+* [C# Packages Nuget](#packages_nuget)
+* [C# Packages Docker](#packages_docker)
 
 ---
 
@@ -161,7 +162,7 @@
 
 ---
 
-# Packages
+# Packages_Nuget
 [menu](#potato_csharp)
 
 
@@ -440,9 +441,213 @@ ENTRYPOINT ["dotnet", "ConvertImageToBase64.App.dll"]
 
 ---
 
+# Packages_Docker
+[menu](#potato_csharp)
+
+
+## **Step 1: Install Docker for Windows**
+Before you begin, make sure you have Docker installed on your system:
+
+1. **Download Docker Desktop** from the official website: [Docker Desktop for Windows](https://www.docker.com/products/docker-desktop).
+2. Follow the installation instructions and ensure Docker is running properly on your system.
+
+---
+
+### **Step 2: Prepare Your WPF Application for Docker**
+
+Your **WPF** application is a Windows desktop application, which means Docker will run the application in a **Windows container**. Before creating a Docker container, ensure the application works perfectly on your local machine.
+
+#### **1.1 Make sure your app is built**:
+
+- Ensure that your **WPF Application** (`ConvertImageToBase64.App`) is successfully compiled and all dependencies are working correctly.
+
+#### **1.2. Modify the `ConvertImageToBase64.Lib`**:
+
+- Ensure your **library** (`ConvertImageToBase64.Lib`) contains all the necessary methods for image conversion (which it looks like it already does from your provided code).
+- This class library will be referenced by the WPF application.
+
+---
+
+### **Step 3: Create a Dockerfile**
+
+Now, let's create a **Dockerfile** to define how your app will be packaged in a container.
+
+#### **3.1 Create the `Dockerfile`**:
+
+In the **root directory** of your solution (same level as the `ConvertImageToBase64.App` folder), create a new file named **`Dockerfile`**.
+
+Add the following content to your `Dockerfile`:
+
+```dockerfile
+# Use the official Windows image with .NET SDK for build and runtime
+FROM mcr.microsoft.com/dotnet/aspnet:6.0-windows-ltsc2022 AS base
+WORKDIR /app
+EXPOSE 80
+
+# Install .NET SDK to build the app
+FROM mcr.microsoft.com/dotnet/sdk:6.0-windows-ltsc2022 AS build
+WORKDIR /src
+COPY ["ConvertImageToBase64.App/ConvertImageToBase64.App.csproj", "ConvertImageToBase64.App/"]
+COPY ["ConvertImageToBase64.Lib/ConvertImageToBase64.Lib.csproj", "ConvertImageToBase64.Lib/"]
+RUN dotnet restore "ConvertImageToBase64.App/ConvertImageToBase64.App.csproj"
+COPY . .
+WORKDIR "/src/ConvertImageToBase64.App"
+RUN dotnet build "ConvertImageToBase64.App.csproj" -c Release -o /app/build
+
+FROM build AS publish
+RUN dotnet publish "ConvertImageToBase64.App.csproj" -c Release -o /app/publish
+
+# Copy the build output to the base image
+FROM base AS final
+WORKDIR /app
+COPY --from=publish /app/publish .
+ENTRYPOINT ["dotnet", "ConvertImageToBase64.App.dll"]
+```
+
+#### **Explanation of Dockerfile**:
+
+- **FROM mcr.microsoft.com/dotnet/aspnet:6.0-windows-ltsc2022 AS base**: This line sets the base image to use a Windows server container with **.NET runtime** to run the application.
+  
+- **FROM mcr.microsoft.com/dotnet/sdk:6.0-windows-ltsc2022 AS build**: We use a **.NET SDK** image to build the project.
+
+- **COPY**: Copies the project files into the container.
+
+- **RUN dotnet restore**: Restores all necessary dependencies for the application.
+
+- **RUN dotnet build**: Builds the application.
+
+- **RUN dotnet publish**: Publishes the application, creating an optimized version for deployment.
+
+- **ENTRYPOINT**: Specifies how to start the application when the container is run (`dotnet ConvertImageToBase64.App.dll`).
+
+---
+
+### **Step 4: Build the Docker Image**
+
+1. Open a **Command Prompt** or **PowerShell** window.
+2. Navigate to the root of your solution folder where your **Dockerfile** is located.
+
+   ```bash
+   cd G:\GitHub\Heartlanguage2024\ConvertImageToBase64
+   ```
+
+3. Now, build the Docker image:
+
+   ```bash
+   docker build -t convertimagetobase64 .
+   ```
+
+   The `-t` flag is used to specify the name of the Docker image (`convertimagetobase64`).
+
+   Docker will start the process, downloading the necessary base images (if not already present) and running the commands from the `Dockerfile` to build the application.
+
+   **NOTE**: The build process might take a while depending on your system and internet speed.
+
+---
+
+### **Step 5: Run the Docker Container**
+
+Once the image is built, you can run it using the following command:
+
+```bash
+docker run -it --rm convertimagetobase64
+```
+
+- **-it**: Allows you to run the container interactively (so you can see output or errors).
+- **--rm**: Automatically removes the container when it stops.
+- **convertimagetobase64**: The image you just built.
+
+This should run your application inside the container. Since this is a WPF application (a Windows GUI), it might not display directly on your local system unless you implement a way to forward the GUI to your desktop.
+
+---
+
+### **Step 6: (Optional) Handle GUI for WPF in Docker**
+
+#### **6.1 Windows Containers and GUI**:
+
+Running a GUI application (like a WPF app) inside a Docker container can be tricky because containers are typically used for headless applications (without a GUI). However, you can try the following approaches:
+
+- **Run with Remote Desktop**: You can set up a **Windows Server container** with RDP support and then access the GUI through **Remote Desktop** (RDP). However, this setup is quite complex and not ideal for a typical development scenario.
+
+- **Separate Services**: A better approach might be to convert your WPF app into a **console application** that performs the image conversion without needing a GUI. This would allow you to easily run it in Docker.
+
+#### **6.2 (Optional) Convert to Console Application**:
+
+You can convert your `ConvertImageToBase64` application into a console-based application, which is better suited for Docker.
+
+For example, change your `MainWindow.xaml` code to a simple `Program.cs` entry point for a console app:
+
+```csharp
+using System;
+using System.IO;
+
+namespace ConvertImageToBase64
+{
+    public class Program
+    {
+        static void Main(string[] args)
+        {
+            string filePath = @"C:\Projects\Image.png"; // Specify the path to your PNG file
+            string? base64String = ImageHelper.ConvertPngToBase64(filePath);
+
+            if (!string.IsNullOrEmpty(base64String))
+            {
+                Console.WriteLine("Base64 String: ");
+                Console.WriteLine(base64String);
+            }
+            else
+            {
+                Console.WriteLine("Error occurred while converting PNG to Base64.");
+            }
+        }
+    }
+
+    // Your ImageHelper class remains the same
+}
+```
+
+After converting the WPF app to a console application, rebuild the solution, update the Dockerfile accordingly (it should work out of the box), and re-build and run the Docker container.
+
+---
+
+### **Step 7: Test the Application in the Container**
+
+Once your Docker container is up and running, check the output in the console window to verify that your app is working as expected. If everything is fine, you have successfully Dockerized your **ConvertImageToBase64** application.
+
+---
+
+### **Step 8: Push Your Docker Image (Optional)**
+
+You can push your Docker image to a container registry such as **Docker Hub** or **Azure Container Registry** if you need to deploy it elsewhere.
+
+To push to **Docker Hub**, follow these steps:
+
+1. Log in to Docker Hub:
+
+   ```bash
+   docker login
+   ```
+
+2. Tag your image with your Docker Hub repository:
+
+   ```bash
+   docker tag convertimagetobase64 yourdockerhubusername/convertimagetobase64:latest
+   ```
+
+3. Push the image to Docker Hub:
+
+   ```bash
+   docker push yourdockerhubusername/convertimagetobase64:latest
+   ```
 
 
 ---
+
+
+
+---
+
+# Error Solution
 
 ### Restarting Application:
 ```c#
