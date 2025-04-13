@@ -284,7 +284,50 @@ ConvertImageToBase64.sln
 
 Now your app uses the helper code from the library, and it’s structured cleanly for reuse or packaging later (NuGet, Docker, etc.).
 
+---
 
+If you have a `ConvertImageToBase64.csproj` file from the initial project, you **don't need to delete it** right away. Instead, you’ll need to **adjust the structure** of your solution.
+
+Here’s what to do next:
+
+### 1. **Assess the Current `ConvertImageToBase64.csproj` Project**:
+   - If the `ConvertImageToBase64.csproj` is part of your **WPF app**, it should remain.
+   - If it’s an older or unnecessary project that’s not part of the solution anymore, you can **remove it**.
+
+### 2. **If It's the WPF App (`ConvertImageToBase64.App`)**:
+   - You don’t need to delete the `ConvertImageToBase64.csproj` file if it's already the WPF application project.
+   - Just **rename the project** to match the new structure if it doesn’t have the `.App` suffix.
+
+   Example:
+   - **Rename it** to `ConvertImageToBase64.App.csproj` if needed:
+     ```bash
+     mv ConvertImageToBase64.csproj ConvertImageToBase64.App/ConvertImageToBase64.App.csproj
+     ```
+
+   - Then, make sure to update your solution to **add this project** to the solution (if it’s not already).
+
+### 3. **If It's Not Needed or Unused**:
+   - You can simply **remove** it:
+     ```bash
+     rm ConvertImageToBase64.csproj
+     ```
+
+---
+
+### 4. **Final Adjustments**:
+Once you’ve sorted out the projects, here’s how the structure should look:
+
+```
+ConvertImageToBase64.sln
+├── ConvertImageToBase64.Lib       ← Class Library (reusable code)
+│   └── ConvertImageToBase64.Lib.csproj
+├── ConvertImageToBase64.App       ← WPF App
+│   └── ConvertImageToBase64.App.csproj
+```
+
+Ensure both projects are part of the solution (`dotnet sln` commands) and that the **App project** references the **Lib project**.
+
+---
 
 ---
 
