@@ -329,6 +329,119 @@ Ensure both projects are part of the solution (`dotnet sln` commands) and that t
 
 ---
 
+## **A. Create a NuGet Package for `ConvertImageToBase64.Lib`**
+
+### 1. **Ensure NuGet is set up** in your project:
+   
+If you haven’t already, you can enable NuGet packaging for the class library project.
+
+1. Open the `ConvertImageToBase64.Lib.csproj` file and ensure it has the `Package` properties set:
+
+```xml
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>  <!-- Or your desired version -->
+    <PackageId>ConvertImageToBase64.Lib</PackageId>
+    <Version>1.0.0</Version>    <!-- You can increment the version as you update -->
+    <Authors>Your Name</Authors>
+    <Description>A library for converting images to base64 strings.</Description>
+    <PackageTags>image, base64, conversion</PackageTags>
+  </PropertyGroup>
+
+</Project>
+```
+
+### 2. **Pack the NuGet Package:**
+
+Once everything is in place, navigate to the root folder of your solution and run:
+
+```bash
+dotnet pack ConvertImageToBase64.Lib/ConvertImageToBase64.Lib.csproj -c Release
+```
+
+This command will **generate a `.nupkg` file**, which you can upload to **[NuGet.org](https://www.nuget.org/)** or use internally.
+
+### 3. **Publish the NuGet Package:**
+
+To publish it, first create an API key on [NuGet.org](https://www.nuget.org/) (if you haven't already), then use the following command:
+
+```bash
+dotnet nuget push bin\Release\ConvertImageToBase64.Lib.1.0.0.nupkg -k <YOUR_API_KEY> -s https://api.nuget.org/v3/index.json
+```
+
+Replace `<YOUR_API_KEY>` with your actual key.
+
+---
+
+## **B. Dockerize Your WPF Application**
+
+### 1. **Create a Dockerfile:**
+
+Since your app is a **WPF application** (Windows GUI), you'll need to run it on Windows-based Docker containers. 
+
+Here’s a sample `Dockerfile` to containerize your app:
+
+```dockerfile
+# Use the official Windows image with .NET SDK
+FROM mcr.microsoft.com/dotnet/aspnet:6.0-windows-ltsc2022 AS base
+WORKDIR /app
+EXPOSE 80
+
+# Install .NET SDK to build the app
+FROM mcr.microsoft.com/dotnet/sdk:6.0-windows-ltsc2022 AS build
+WORKDIR /src
+COPY ["ConvertImageToBase64.App/ConvertImageToBase64.App.csproj", "ConvertImageToBase64.App/"]
+COPY ["ConvertImageToBase64.Lib/ConvertImageToBase64.Lib.csproj", "ConvertImageToBase64.Lib/"]
+RUN dotnet restore "ConvertImageToBase64.App/ConvertImageToBase64.App.csproj"
+COPY . .
+WORKDIR "/src/ConvertImageToBase64.App"
+RUN dotnet build "ConvertImageToBase64.App.csproj" -c Release -o /app/build
+
+FROM build AS publish
+RUN dotnet publish "ConvertImageToBase64.App.csproj" -c Release -o /app/publish
+
+# Copy published files to the base image
+FROM base AS final
+WORKDIR /app
+COPY --from=publish /app/publish .
+ENTRYPOINT ["dotnet", "ConvertImageToBase64.App.dll"]
+```
+
+### 2. **Build and Run the Docker Container:**
+
+1. **Build the Docker Image**:
+   Navigate to your solution folder and build the image:
+
+   ```bash
+   docker build -t convertimagetobase64 .
+   ```
+
+2. **Run the Docker Container**:
+   
+   After building the image, you can run it using:
+
+   ```bash
+   docker run -it --rm convertimagetobase64
+   ```
+
+### 3. **Add GUI for WPF**:
+   **Note**: WPF apps run on Windows and don’t work directly in Docker containers without a display environment. If you intend to run a GUI (e.g., MainWindow.xaml) in Docker, it’s complex and typically requires additional tools for managing the UI. A better approach might be to separate the library and WPF into different services.
+
+---
+
+## **Next Steps:**
+
+1. **NuGet**: Share your `ConvertImageToBase64.Lib` package on NuGet and reuse it in any project or offer it to others.
+
+2. **Docker**: Run your app as a service, but note that for GUI-based apps, you'd need special handling to display them outside of the container.
+
+3. **Explore other options**: You might later want to deploy the WPF app as a **Windows Service** instead of running it interactively in Docker. If you want to avoid UI, you could convert the app into a **console application** that handles image conversion in the background.
+
+---
+
+
+
 ---
 
 ### Restarting Application:
