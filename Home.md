@@ -3,6 +3,7 @@
 * [C# Basic](#basic)
 * [C# Framework](#framework_tutorial_list)
 * [C# Projects](#project_list)
+* [C# Packages](#packages)
 
 ---
 
@@ -157,6 +158,131 @@
 | -------------------------- | ---------------------------------------------------------------------- |
 | [ConvertImageToBase64](https://github.com/potatoscript/ConvertImageToBase64.git) | Simple C# WPF application that converts a PNG image to a Base64 string. |
 | [PotatoMenuApp](https://github.com/potatoscript/potatomenuapp) | C# WPF application tutorial for creating a recipe manager with a menu bar and dynamic content display. |
+
+---
+
+# Packages
+[menu](#potato_csharp)
+
+
+### 🎯 Project Structure:
+
+```
+ConvertImageToBase64.sln
+├── ConvertImageToBase64.Lib       ← Class Library (reusable code)
+├── ConvertImageToBase64.App       ← WPF App
+```
+
+---
+
+### ✅ Step-by-Step Guide:
+
+#### 1. 💼 Create the solution (if not already created):
+
+```bash
+dotnet new sln -n ConvertImageToBase64
+```
+
+#### 2. 🏗 Create the class library project:
+
+```bash
+dotnet new classlib -n ConvertImageToBase64.Lib
+```
+
+This creates the folder and `.csproj` file:
+```
+ConvertImageToBase64.Lib/
+  └── ConvertImageToBase64.Lib.csproj
+```
+
+#### 3. 🧪 Move your helper code into the library  
+Move `ImageHelper` class from your `MainWindow.xaml.cs` into a file like:
+
+```
+ConvertImageToBase64.Lib/ImageHelper.cs
+```
+
+Make sure it looks like this:
+
+```csharp
+namespace ConvertImageToBase64.Lib
+{
+    public static class ImageHelper
+    {
+        public static string? ConvertPngToBase64(string filePath)
+        {
+            if (string.IsNullOrEmpty(filePath))
+                return null;
+
+            try
+            {
+                byte[]? imageBytes = ReadFile(filePath);
+                return imageBytes != null ? ConvertToBase64(imageBytes) : null;
+            }
+            catch (Exception ex)
+            {
+                HandleError(ex);
+                return null;
+            }
+        }
+
+        public static byte[]? ReadFile(string filePath)
+        {
+            try
+            {
+                return File.Exists(filePath) ? File.ReadAllBytes(filePath) : null;
+            }
+            catch (Exception ex)
+            {
+                HandleError(ex);
+                return null;
+            }
+        }
+
+        public static string ConvertToBase64(byte[] imageBytes)
+        {
+            return Convert.ToBase64String(imageBytes);
+        }
+
+        private static void HandleError(Exception ex)
+        {
+            Console.WriteLine($"An error occurred: {ex.Message}");
+        }
+    }
+}
+```
+
+#### 4. 🖼 Create the WPF app project:
+
+```bash
+dotnet new wpf -n ConvertImageToBase64.App
+```
+
+#### 5. 🔗 Add both projects to the solution:
+
+```bash
+dotnet sln ConvertImageToBase64.sln add ConvertImageToBase64.Lib/ConvertImageToBase64.Lib.csproj
+dotnet sln ConvertImageToBase64.sln add ConvertImageToBase64.App/ConvertImageToBase64.App.csproj
+```
+
+#### 6. ➕ Add project reference from App → Lib:
+
+```bash
+dotnet add ConvertImageToBase64.App/ConvertImageToBase64.App.csproj reference ConvertImageToBase64.Lib/ConvertImageToBase64.Lib.csproj
+```
+
+---
+
+### ✅ Final Structure:
+```
+ConvertImageToBase64.sln
+├── ConvertImageToBase64.Lib
+│   └── ImageHelper.cs
+├── ConvertImageToBase64.App
+│   └── MainWindow.xaml.cs
+```
+
+Now your app uses the helper code from the library, and it’s structured cleanly for reuse or packaging later (NuGet, Docker, etc.).
 
 
 
