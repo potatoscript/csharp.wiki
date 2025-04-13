@@ -643,6 +643,81 @@ To push to **Docker Hub**, follow these steps:
 
 ---
 
+## Docker error : **can’t find the Windows base image**
+
+```
+mcr.microsoft.com/dotnet/aspnet:6.0-windows-ltsc2022
+```
+
+That’s because:
+
+### 🚨 You're on a Linux Docker Engine (WSL2)
+You’re running this on:
+```plaintext
+docker:desktop-linux
+```
+
+So **Linux-based Docker** can’t build images using **Windows base images**, like `windows-ltsc2022`. Windows containers and Linux containers are not compatible.
+
+---
+
+## ✅ Solutions
+
+### 🔁 **Option 1: Use Linux Base Images (Recommended for Docker)**
+Update your `Dockerfile` to use **Linux-based .NET images**. These work perfectly with Docker Desktop (Linux containers).
+
+#### 🧾 Example Dockerfile (for Linux base image)
+```Dockerfile
+# Use .NET 6 SDK to build the app
+FROM mcr.microsoft.com/dotnet/sdk:6.0 AS build
+WORKDIR /src
+
+# Copy csproj and restore
+COPY ["ConvertImageToBase64.App/ConvertImageToBase64.App.csproj", "ConvertImageToBase64.App/"]
+RUN dotnet restore "ConvertImageToBase64.App/ConvertImageToBase64.App.csproj"
+
+# Copy everything and build
+COPY . .
+WORKDIR "/src/ConvertImageToBase64.App"
+RUN dotnet publish -c Release -o /app/publish
+
+# Runtime image
+FROM mcr.microsoft.com/dotnet/aspnet:6.0
+WORKDIR /app
+COPY --from=build /app/publish .
+
+ENTRYPOINT ["dotnet", "ConvertImageToBase64.App.dll"]
+```
+
+> **Note**: This works only if your app is **.NET Core / .NET 6 compatible**, and **not dependent on Windows-only features like WPF or WinForms**.
+
+---
+
+### ⚠️ If Your App Is WPF (GUI) → You Can’t Use Docker (Linux) Easily
+
+Because Docker Desktop uses **Linux containers by default**, and **WPF is Windows-only**, your only real options are:
+
+### 🔁 Option 2: Switch Docker to Windows Containers (Advanced)
+- Right-click Docker Desktop icon in the system tray
+- Choose: `Switch to Windows Containers`
+
+But beware:
+- ❌ Slower and buggy on Windows Home
+- 🛑 Not compatible with WSL2 backend
+- 🤯 Fewer image options
+
+---
+
+### 🧠 TL;DR Recommendation
+
+| Scenario                     | What to do                                       |
+|-----------------------------|--------------------------------------------------|
+| Console/.NET Core app       | ✅ Use Linux base image (`dotnet/sdk`, `aspnet`) |
+| WPF/Desktop GUI app         | ❌ Docker not ideal (try packaging with MSI, EXE) |
+| Want to try anyway          | Switch Docker to **Windows Containers**         |
+
+---
+
 
 
 ---
